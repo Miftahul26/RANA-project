@@ -1,0 +1,7 @@
+<?xml version='1.0' encoding='utf-8'?>
+<resources>
+    <string name="app_name">Rana</string>
+    <string name="title_activity_main">Rana</string>
+    <string name="package_name">com.rana.app</string>
+    <string name="custom_url_scheme">com.rana.app</string>
+</resources>

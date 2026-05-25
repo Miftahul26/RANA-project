@@ -1,0 +1,48 @@
+<ion-content [fullscreen]="true" class="ion-padding ion-text-center">
+  <div class="login-wrapper">
+    
+    <div class="logo-container">
+      <div class="icon-stack">
+        <div class="icon-bg-circle">
+          <ion-icon name="book-outline" class="icon-main"></ion-icon>
+          <ion-icon name="flower-outline" class="icon-decor"></ion-icon>
+        </div>
+      </div>
+      <h1 class="brand-name">Wordive</h1>
+      <p class="brand-slogan">
+        Learn Thai, offline & cozy 🇹🇭
+        <ion-icon name="flower" class="flower-mini"></ion-icon>
+      </p>
+    </div>
+
+    <div class="input-section">
+      <ion-item lines="none" class="custom-input-item">
+        <div class="input-dot" slot="start"></div>
+        <ion-input 
+          type="text" 
+          placeholder="Enter your username..."
+          [(ngModel)]="username"
+          class="ion-text-start">
+        </ion-input>
+      </ion-item>
+    </div>
+
+    <div class="button-section">
+      <ion-button 
+        expand="block" 
+        class="btn-continue" 
+        mode="ios" 
+        (click)="onContinue()">
+        Continue
+      </ion-button>
+      
+      <ion-button 
+        fill="clear" 
+        class="btn-guest"
+        (click)="onContinue()">
+        Continue as Guest &rarr;
+      </ion-button>
+    </div>
+
+  </div>
+</ion-content>

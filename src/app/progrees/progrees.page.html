@@ -1,0 +1,76 @@
+<ion-header class="ion-no-border">
+  <ion-toolbar>
+    <ion-buttons slot="start">
+      <ion-button (click)="goBack()">
+        <ion-icon slot="icon-only" name="arrow-back" color="danger"></ion-icon>
+      </ion-button>
+    </ion-buttons>
+    <ion-title>Progress Belajar</ion-title>
+  </ion-toolbar>
+</ion-header>
+
+<ion-content class="ion-padding">
+  <div style="text-align: center; margin: 30px 0;">
+    <ion-icon name="star" style="font-size: 80px; color: #ffce00;"></ion-icon>
+    <h2 style="font-weight: bold; margin-top: 10px;">Level Pemula</h2>
+    <p style="color: #666;">Hebat! Kamu terus berkembang!</p>
+  </div>
+
+  <ion-card style="border-radius: 15px; margin: 0; padding: 20px; box-shadow: none; border: 1px solid #f0f0f0;">
+    <div style="display: flex; justify-content: space-between; margin-bottom: 12px;">
+      <span style="font-weight: 600; color: #333;">Kosa Kata</span>
+      <span style="color: #eb445a; font-weight: bold;">{{ completedVocab }} / {{ totalVocab }}</span>
+    </div>
+    
+    <ion-progress-bar 
+      color="danger" 
+      [value]="progressValue" 
+      style="height: 12px; border-radius: 10px;">
+    </ion-progress-bar>
+    
+    <div style="margin-top: 15px; font-size: 14px; color: #888;">
+      Total Pencapaian: {{ (progressValue * 100).toFixed(0) }}%
+    </div>
+  </ion-card>
+
+  <ion-grid style="padding: 0; margin-top: 20px;">
+    <ion-row>
+      <ion-col size="6" style="padding-left: 0;">
+        <div (click)="goToQuiz()" style="background: #f4f7ff; padding: 15px; border-radius: 15px; text-align: center; border: 1px solid #e0e7ff; cursor: pointer;">
+          <ion-icon name="trophy" style="font-size: 24px; color: #3b82f6;"></ion-icon>
+          <h3 style="margin: 5px 0; font-weight: bold; color: #1e40af;">{{ quizScore }}%</h3>
+          <p style="margin: 0; font-size: 12px; color: #60a5fa;">Skor Kuis</p>
+        </div>
+      </ion-col>
+      <ion-col size="6" style="padding-right: 0;">
+        <div (click)="goToNotes()" style="background: #fffaf0; padding: 15px; border-radius: 15px; text-align: center; border: 1px solid #ffedd5; cursor: pointer;">
+          <ion-icon name="create" style="font-size: 24px; color: #f59e0b;"></ion-icon>
+          <h3 style="margin: 5px 0; font-weight: bold; color: #92400e;">{{ studyNotes }}</h3>
+          <p style="margin: 0; font-size: 12px; color: #fbbf24;">Catatan</p>
+        </div>
+      </ion-col>
+    </ion-row>
+  </ion-grid>
+
+  <ion-list lines="none" style="margin-top: 25px;">
+    <h3 style="margin-left: 5px; font-weight: bold; font-size: 16px; margin-bottom: 15px;">Riwayat Materi</h3>
+    
+    <ion-item (click)="goToLearn()" style="--background: #fdfdfd; border-radius: 12px; margin-bottom: 10px; border: 1px solid #f5f5f5; cursor: pointer;">
+      <ion-icon slot="start" name="book" color="danger"></ion-icon>
+      <ion-label>
+        <h2 style="font-weight: 600;">Materi Dasar 1</h2>
+        <p>Selesai dipelajari</p>
+      </ion-label>
+      <ion-icon name="checkmark-circle" slot="end" color="success"></ion-icon>
+    </ion-item>
+
+    <ion-item (click)="goToLearn()" style="--background: #fdfdfd; border-radius: 12px; margin-bottom: 10px; border: 1px solid #f5f5f5; cursor: pointer;">
+      <ion-icon slot="start" name="book" color="danger"></ion-icon>
+      <ion-label>
+        <h2 style="font-weight: 600;">Materi Dasar 2</h2>
+        <p>Selesai dipelajari</p>
+      </ion-label>
+      <ion-icon name="checkmark-circle" slot="end" color="success"></ion-icon>
+    </ion-item>
+  </ion-list>
+</ion-content>

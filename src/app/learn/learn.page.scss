@@ -1,0 +1,153 @@
+ion-content {
+  --background: #fdfbfb;
+}
+
+ion-toolbar {
+  --background: #fdfbfb;
+  ion-title { 
+    font-weight: 800; 
+    color: #4a4a4a; 
+    letter-spacing: 0.5px;
+  }
+}
+
+ion-segment {
+  background: #f4f4f4;
+  border-radius: 12px;
+  padding: 4px;
+
+  ion-segment-button {
+    --indicator-color: white;
+    --color: #8d7a65;
+    --color-checked: #a36173;
+    --border-radius: 10px;
+    font-weight: 700;
+    min-height: 40px;
+    margin: 0;
+  }
+}
+
+[ng-reflect-ng-if], [ng-if], .animate-fade {
+  animation: fadeIn 0.4s ease-out;
+}
+
+@keyframes fadeIn {
+  from { opacity: 0; transform: translateY(8px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+
+.alphabet-card {
+  background: white;
+  border-radius: 18px; 
+  padding: 15px 5px;
+  margin: 6px;
+  text-align: center;
+  box-shadow: 0 4px 12px rgba(0, 0, 0, 0.03); 
+  transition: all 0.2s ease;
+  border: 2px solid #f8dadc;
+
+  &:active { 
+    transform: scale(0.95);
+    background: #fdf2f4;
+  }
+
+  .latin-label {
+    display: block;
+    font-size: 0.75rem;
+    color: #b0b0b0;
+    font-weight: 700;
+    text-transform: uppercase;
+  }
+
+  .thai-char {
+    font-size: 2.2rem;
+    color: #a36173;
+    font-weight: 700;
+    margin: 6px 0;
+  }
+
+  .phonetic-label {
+    font-size: 0.75rem;
+    color: #8d7a65;
+    margin: 0;
+    font-weight: 600;
+  }
+}
+
+.vocab-card {
+  background: white;
+  border-radius: 18px;
+  padding: 16px;
+  margin-bottom: 12px;
+  display: flex;
+  align-items: center;
+  box-shadow: 0 4px 15px rgba(0, 0, 0, 0.02);
+  border: 1px solid #f0f0f0;
+  transition: all 0.2s ease;
+
+  &:active {
+    transform: scale(0.98);
+    background: #fdf2f4;
+  }
+
+  .vocab-icon {
+    background: #fdf1f3;
+    width: 48px;
+    height: 48px;
+    border-radius: 12px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    margin-right: 15px;
+    font-size: 1.2rem;
+  }
+
+  .vocab-content {
+    flex: 1;
+    
+    .thai-text {
+      font-size: 1.3rem;
+      font-weight: 800;
+      color: #a36173;
+      margin: 0;
+    }
+
+    .phonetic-text {
+      font-size: 0.85rem;
+      color: #999;
+      font-style: italic;
+      margin-left: 8px;
+    }
+
+    .meaning-text {
+      font-size: 0.95rem;
+      color: #4a4a4a;
+      margin: 4px 0 0 0;
+      font-weight: 500;
+      
+      strong { 
+        color: #a36173; 
+        font-weight: 700;
+      }
+    }
+  }
+}
+
+ion-button {
+  --border-radius: 15px;
+  font-weight: 700;
+  margin-top: 20px;
+  
+  &.main-button {
+    --height: 55px;
+    --box-shadow: 0 8px 20px rgba(163, 97, 115, 0.2);
+    font-size: 1rem;
+  }
+}
+
+ion-icon {
+  font-size: 24px;
+  &[color="danger"] { 
+    color: #a36173; 
+  }
+}

@@ -1,0 +1,97 @@
+ion-content {
+  --background: #fdfaf5; // Warna Cream dasar
+}
+
+.login-wrapper {
+  display: flex;
+  flex-direction: column;
+  justify-content: space-around;
+  height: 100%;
+  padding: 50px 20px;
+}
+
+// Logo Styling
+.icon-bg-circle {
+  width: 130px;
+  height: 130px;
+  background-color: #fff1f3; // Soft Pink
+  border-radius: 50%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  margin: 0 auto 20px auto;
+  position: relative;
+  
+  .icon-main {
+    font-size: 70px;
+    color: #a36173; 
+    opacity: 0.5;
+  }
+  
+  .icon-decor {
+    position: absolute;
+    top: 15px;
+    right: 15px;
+    font-size: 28px;
+    color: #a36173;
+  }
+}
+
+.brand-name {
+  font-size: 38px;
+  font-weight: 800;
+  color: #4a4a4a;
+  margin: 0;
+}
+
+.brand-slogan {
+  font-size: 14px;
+  color: #8a8a8a;
+  margin-top: 5px;
+  .flower-mini { color: #a36173; vertical-align: middle; }
+}
+
+// Input Styling
+.custom-input-item {
+  --background: #ffffff;
+  --border-radius: 30px;
+  --border-color: #f8dadc;
+  --border-style: solid;
+  --border-width: 2px;
+  margin: 0 auto;
+  max-width: 320px;
+  --padding-start: 15px;
+
+  .input-dot {
+    width: 12px;
+    height: 12px;
+    background-color: #f8dadc;
+    border-radius: 50%;
+    margin-right: 10px;
+  }
+
+  ion-input {
+    --placeholder-color: #c9a5ae;
+    --color: #4a4a4a;
+    font-weight: 500;
+  }
+}
+
+// Button Styling
+.btn-continue {
+  --background: #a36173; // Accent Pink
+  --color: #ffffff;
+  --border-radius: 30px;
+  margin: 20px auto;
+  max-width: 320px;
+  height: 55px;
+  font-weight: 700;
+  text-transform: none;
+  box-shadow: 0 4px 12px rgba(163, 97, 115, 0.2);
+}
+
+.btn-guest {
+  --color: #a36173;
+  font-weight: 600;
+  text-transform: none;
+}

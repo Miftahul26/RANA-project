@@ -1,0 +1,60 @@
+<ion-header class="ion-no-border">
+  <ion-toolbar>
+    <ion-buttons slot="start">
+      <ion-button (click)="goBack()">
+        <ion-icon slot="icon-only" name="arrow-back" color="danger"></ion-icon>
+      </ion-button>
+    </ion-buttons>
+    <ion-title>Wordive: Thai</ion-title>
+  </ion-toolbar>
+
+  <div style="padding: 0 16px 10px;">
+    <ion-segment [value]="selectedSegment" (ionChange)="segmentChanged($event)" mode="ios">
+      <ion-segment-button value="materi1">
+        <ion-label>Alfabet</ion-label>
+      </ion-segment-button>
+      <ion-segment-button value="materi2">
+        <ion-label>Kamus Lengkap</ion-label>
+      </ion-segment-button>
+    </ion-segment>
+  </div>
+</ion-header>
+
+<ion-content class="ion-padding">
+  <div *ngIf="selectedSegment === 'materi1'">
+    <div style="margin: 10px 0 15px 5px; display: flex; align-items: center;">
+      <ion-icon name="language-outline" color="danger" style="margin-right: 10px;"></ion-icon>
+      <h3 style="font-weight: 700; margin: 0; color: #4a4a4a;">Alfabet Dasar</h3>
+    </div>
+    <ion-grid class="ion-no-padding">
+      <ion-row>
+        <ion-col size="4" *ngFor="let item of materiDasar1">
+          <div class="alphabet-card">
+            <span class="latin-label">{{ item.latin }}</span>
+            <h2 class="thai-char">{{ item.thai }}</h2>
+            <p class="phonetic-label">{{ item.phonetic }}</p>
+          </div>
+        </ion-col>
+      </ion-row>
+    </ion-grid>
+  </div>
+
+  <div *ngIf="selectedSegment === 'materi2'">
+    <div style="margin: 10px 0 15px 5px; display: flex; align-items: center;">
+      <ion-icon name="book-outline" color="danger" style="margin-right: 10px;"></ion-icon>
+      <h3 style="font-weight: 700; margin: 0; color: #4a4a4a;">Kamus Ungkapan & Kosakata</h3>
+    </div>
+    <div class="vocab-list">
+      <div class="vocab-card" *ngFor="let item of materiDasar2">
+        <div class="vocab-icon"><span>🇹🇭</span></div>
+        <div class="vocab-content">
+          <div style="display: flex; align-items: baseline;">
+            <h2 class="thai-text">{{ item.thai }}</h2>
+            <span class="phonetic-text">{{ item.phonetic }}</span>
+          </div>
+          <p class="meaning-text">Artinya: <strong>{{ item.meaning }}</strong></p>
+        </div>
+      </div>
+    </div>
+  </div>
+</ion-content>

@@ -1,0 +1,114 @@
+ion-content {
+  --background: #fdfbfb;
+}
+
+ion-toolbar {
+  --background: #fdfbfb;
+  ion-title { 
+    font-weight: 800; 
+    color: #4a4a4a; 
+    letter-spacing: 0.5px;
+  }
+}
+
+.practice-list-container {
+  padding: 10px 16px 40px 16px;
+}
+
+.practice-card {
+  background: white;
+  border-radius: 24px;
+  padding: 24px;
+  margin-bottom: 24px;
+  box-shadow: 0 8px 24px rgba(0, 0, 0, 0.04);
+  border: 1px solid #f5f5f5;
+  transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+
+  &:active {
+    transform: scale(0.96);
+    box-shadow: 0 4px 12px rgba(0, 0, 0, 0.02);
+  }
+
+  .card-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: flex-start;
+    margin-bottom: 20px;
+
+    .word-main {
+      .thai-text {
+        font-size: 2.5rem;
+        font-weight: 800;
+        color: #a36173;
+        margin: 0;
+        line-height: 1.2;
+      }
+
+      .phonetic-text {
+        font-size: 0.95rem;
+        color: #8d7a65;
+        font-weight: 600;
+        margin-top: 6px;
+
+        .meaning-text {
+          color: #b0b0b0;
+          font-weight: 500;
+          font-style: normal;
+        }
+      }
+    }
+  }
+
+  .sentence-context {
+    background: #fdf2f4;
+    padding: 18px;
+    border-radius: 18px;
+    margin-bottom: 24px;
+    border-left: 4px solid #a36173;
+
+    .label {
+      font-size: 0.7rem;
+      font-weight: 800;
+      color: #a36173;
+      text-transform: uppercase;
+      letter-spacing: 1px;
+      margin-bottom: 10px;
+      display: block;
+    }
+
+    .thai-sentence {
+      font-size: 1.15rem;
+      font-weight: 700;
+      color: #4a4a4a;
+      margin: 0;
+      line-height: 1.5;
+    }
+
+    .meaning-sentence {
+      font-size: 0.9rem;
+      color: #6e6e6e;
+      margin: 8px 0 0 0;
+      font-style: italic;
+      line-height: 1.4;
+    }
+  }
+
+  .action-button-area {
+    .mic-btn {
+      --border-radius: 16px;
+      --box-shadow: none;
+      font-weight: 700;
+      margin: 0;
+      height: 56px;
+      font-size: 1rem;
+      letter-spacing: 0.5px;
+      transition: 0.3s ease;
+    }
+  }
+}
+
+ion-icon {
+  &[color="danger"] {
+    color: #a36173;
+  }
+}

@@ -1,0 +1,41 @@
+<ion-header class="ion-no-border">
+  <ion-toolbar>
+    <ion-buttons slot="start">
+      <ion-button (click)="goBack()">
+        <ion-icon slot="icon-only" name="chevron-back-outline"></ion-icon>
+      </ion-button>
+    </ion-buttons>
+    <ion-title>Daily Quiz</ion-title>
+    <ion-buttons slot="end">
+      <div style="margin-right: 15px; color: #ff8fa3; font-weight: bold;">
+        <ion-icon name="flame"></ion-icon> {{score}}
+      </div>
+    </ion-buttons>
+  </ion-toolbar>
+</ion-header>
+
+<ion-content class="ion-padding">
+  <div style="margin-bottom: 20px;">
+    <p>Question {{currentIndex + 1}} of {{questions.length}}</p>
+    <ion-progress-bar [value]="(currentIndex + 1) / questions.length" color="danger"></ion-progress-bar>
+  </div>
+
+  <ion-card style="border-radius: 20px; text-align: center; padding: 40px 10px; background: #fff5f6; border: 1px solid #ffecf0; box-shadow: none;">
+    <h1 style="font-size: 50px; font-weight: bold; margin: 0; color: #333;">
+      {{ currentQuestion.kana }}
+    </h1>
+  </ion-card>
+
+  <div style="margin-top: 20px;">
+    <ion-button 
+      *ngFor="let option of currentQuestion.options" 
+      expand="block" 
+      [fill]="selectedOption === option ? 'solid' : 'outline'"
+      [color]="selectedOption === option ? (option === currentQuestion.answer ? 'success' : 'danger') : 'dark'"
+      style="margin-bottom: 10px; --border-radius: 12px; height: 55px;"
+      (click)="checkAnswer(option)"
+      [disabled]="isAnswered">
+      {{ option }}
+    </ion-button>
+  </div>
+</ion-content>

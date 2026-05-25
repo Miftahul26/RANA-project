@@ -1,0 +1,50 @@
+<ion-header class="ion-no-border">
+  <ion-toolbar>
+    <ion-buttons slot="start">
+      <ion-button (click)="goBack()">
+        <ion-icon slot="icon-only" name="arrow-back" color="danger"></ion-icon>
+      </ion-button>
+    </ion-buttons>
+    <ion-title>Speaking Practice</ion-title>
+  </ion-toolbar>
+</ion-header>
+
+<ion-content class="ion-padding">
+  <div style="margin-bottom: 25px; padding-left: 5px;">
+    <h2 style="font-weight: 800; color: #333; margin-bottom: 5px; font-size: 1.8rem;">Latih Bicara 🗣️</h2>
+    <p style="color: #8d7a65; margin: 0; font-size: 0.95rem;">Dengarkan audio dan tirukan pengucapannya.</p>
+  </div>
+
+  <div class="practice-list-container">
+    <div class="practice-card" *ngFor="let item of practiceList">
+      <div class="card-header">
+        <div class="word-main">
+          <h1 class="thai-text">{{ item.word }}</h1>
+          <p class="phonetic-text">
+            {{ item.phonetic }} — <span class="meaning-text">{{ item.meaning }}</span>
+          </p>
+        </div>
+        <ion-button fill="clear" (click)="playAudio(item.word)">
+          <ion-icon slot="icon-only" name="volume-high-outline" color="danger" size="large"></ion-icon>
+        </ion-button>
+      </div>
+
+      <div class="sentence-context">
+        <p class="label">Contoh Kalimat:</p>
+        <p class="thai-sentence">"{{ item.exampleSentence }}"</p>
+        <p class="meaning-sentence">{{ item.sentenceMeaning }}</p>
+      </div>
+
+      <div class="action-button-area">
+        <ion-button 
+          expand="block" 
+          [color]="item.isItemRecording ? 'success' : 'danger'" 
+          class="mic-btn" 
+          (click)="toggleRecording(item)">
+          <ion-icon slot="start" [name]="item.isItemRecording ? 'stop-circle-outline' : 'mic-outline'"></ion-icon>
+          {{ item.isItemRecording ? 'Mendengarkan...' : 'Ketuk untuk Bicara' }}
+        </ion-button>
+      </div>
+    </div>
+  </div>
+</ion-content>
